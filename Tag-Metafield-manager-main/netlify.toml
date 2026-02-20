@@ -1,0 +1,9 @@
+[build]
+  command = "npx prisma generate && npx prisma db push && npm run build"
+  publish = "build/client"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Required for Shopify App Bridge iframe security
+    Content-Security-Policy = "frame-ancestors https://*.myshopify.com https://admin.shopify.com;"
